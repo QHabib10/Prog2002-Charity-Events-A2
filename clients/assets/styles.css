@@ -96,15 +96,6 @@ nav a {
   min-width:160px; 
 }
 
-.btn {
-   background:var(--accent); 
-   color:white; 
-   padding:2px 8px; 
-   border-radius:8px; 
-   border:none; 
-   cursor:pointer; }
-.btn.secondary { background:#6c757d; }
-
 .badge.past {
   background: #e74c3c;
   color: #fff;
@@ -114,6 +105,15 @@ nav a {
   margin-bottom: 6px;
   display: inline-block;
 }
+
+.btn {
+   background:var(--accent); 
+   color:white; 
+   padding:2px 8px; 
+   border-radius:8px; 
+   border:none; 
+   cursor:pointer; }
+.btn.secondary { background:#6c757d; }
 
 
 .footer { 
