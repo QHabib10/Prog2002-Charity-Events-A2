@@ -102,10 +102,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   clearBtn.addEventListener('click', () => {
+    
     document.getElementById('dateInput').value ='';
     document.getElementById('locationInput').value ='';
-    document.getElementById('categorySelect').value ='';
     document.getElementById('searchErrors').textContent ='';
+    document.getElementById('categorySelect').value ='';
+    
     clearResults();
   });
 });

@@ -9,7 +9,6 @@ function getQueryParam(name) {
 async function fetchEventDetails(id) {
 
   const res =await fetch(`${API_BASE_URL}/events/${id}`);
-
   const json=await res.json();
   
   if (!json.success) throw new Error(json.message ||'Failed to load event');
