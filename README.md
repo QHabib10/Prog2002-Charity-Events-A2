@@ -1,11 +1,11 @@
-#  CityCharity Events Platform
+#  CityCharity Events Project
 
 A full-stack web application for browsing and managing charity events.  
 Built with **Node.js (Express)**, **MySQL**, and **Vanilla JS** frontend.
 
 ---
 
-## 🚀 Features
+##  Features
 
 ### Frontend
 -  **Home Page**: Shows upcoming and past charity events with badges.
@@ -21,7 +21,7 @@ Built with **Node.js (Express)**, **MySQL**, and **Vanilla JS** frontend.
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Backend**: Node.js, Express, MySQL (using `mysql2/promise`)
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
