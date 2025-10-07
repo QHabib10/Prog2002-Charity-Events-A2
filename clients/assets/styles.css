@@ -12,8 +12,10 @@
   font-family: Arial, sans-serif; 
 }
 body {
-   margin: 0; background: 
-   var(--page-bg); color: #222; 
+   margin: 0; 
+   background: 
+   var(--page-bg); 
+   color: #222; 
   }
 header { 
   background: white; 
@@ -35,9 +37,11 @@ nav a {
 }
 
 .container { 
-  max-width:1100px; 
-  margin:24px auto; 
-  padding:0 16px; 
+
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+
 }
 
 .event-grid { 
@@ -115,6 +119,9 @@ nav a {
    cursor:pointer; }
 .btn.secondary { background:#6c757d; }
 
+.button{
+  padding: 5px;
+}
 
 .footer { 
   text-align:center; 
@@ -122,3 +129,109 @@ nav a {
   margin:24px 0; 
 }
 
+
+.registrations-container {
+  width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+  margin: auto;
+}
+
+.registration-card {
+  border-left:4px solid #4caf50;
+  border-radius: 5px;
+  padding: 12px 16px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  width: 420px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.registration-card p {
+  margin: 5px 0;
+  font-family: Arial, sans-serif;
+}
+
+ form label {
+  display: block;
+  margin: 5px 0 5px 0;
+  font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form textarea {
+
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  width:100% ;
+  margin: auto;
+}
+
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: rgb(145, 145, 250);
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+} 
+
+button.btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.btn:hover {
+  background-color: sandybrown;
+}
+
+#regMsg {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.form{
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+}
+
+#regForm{
+
+  width: 600px;
+  padding: 30px;
+  color: #444;
+  background: #f9f9f9;
+
+}
+
+
+#eventInfo {
+  font-size: 0.95rem;
+  color: #444;
+  background: #f9f9f9;
+  border-left: 4px solid #4caf50;
+  padding: 10px 12px;
+  margin: 12px 0 20px 0;
+  border-radius: 4px;
+}
+
+.search-form input[type="text"]{
+  width: 10%;
+}
