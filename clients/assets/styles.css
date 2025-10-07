@@ -162,9 +162,7 @@ nav a {
 
 form input[type="text"],
 form input[type="email"],
-form input[type="number"],
-form textarea {
-
+form input[type="number"] {
   padding: 5px 10px;
   border: 1px solid #ccc;
   border-radius: 5px;
@@ -175,8 +173,7 @@ form textarea {
 }
 
 
-form input:focus,
-form textarea:focus {
+form input:focus{
   outline: none;
   border-color: rgb(145, 145, 250);
   box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
