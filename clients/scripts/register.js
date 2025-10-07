@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       email: document.getElementById("email").value.trim(),
       phone: document.getElementById("phone").value.trim(),
       tickets: parseInt(document.getElementById("tickets").value, 10),
-      contact_details: document.getElementById("contact").value.trim()
+
     };
 
     if (!data.full_name || !data.email || !data.phone || !data.tickets) {
