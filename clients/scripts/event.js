@@ -77,9 +77,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     registerBtn.className ='btn';
     registerBtn.textContent ='Register';
     registerBtn.style.marginTop ='12px';
-    registerBtn.addEventListener('click', () => {
-      alert('This feature is currently under construction.');
-    });
     
     container.appendChild(registerBtn);
 
@@ -92,5 +89,61 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.error(err);
     container.innerHTML ='<h2>Error</h2><p>Event not found or suspended.</p>';
+  }
+});
+
+async function fetchRegistrations(eventId) {
+  const res = await fetch(`${API_BASE_URL}/events/${eventId}`);
+  const json = await res.json();
+  if (!json.success) throw new Error(json.message || "Failed to load registrations");
+  return json.data.registrations || [];
+}
+
+function renderRegistrations(list) {
+  const container = document.getElementById("registrations");
+  container.innerHTML = "";
+
+  if (list.length === 0) {
+    container.textContent = "No registrations yet.";
+    return;
+  }
+
+  list.forEach(r => {
+
+    const card = document.createElement("div");
+    card.className = "registration-card";
+
+    card.innerHTML = `
+      <p><strong>UserId: </strong>${r.id}</p>
+      <p><strong>Username:</strong> ${r.fullName}</p>
+      <p><strong>Email:</strong> ${r.email}</p>
+      <p><strong>Tickets:</strong> ${r.tickets}</p>
+      <p><strong>Registration date:</strong> ${new Date(r.registrationDate).toLocaleString()}</p>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function setupRegisterButton(eventId) {
+  const btn = document.querySelector("button.btn");
+  if (btn) {
+    btn.removeEventListener("click", () => {}); 
+    btn.addEventListener("click", () => {
+      window.location.href = `register.html?id=${eventId}`;
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const id = getQueryParam("id");
+  if (!id) return;
+  try {
+    const regs = await fetchRegistrations(id);
+    renderRegistrations(regs);
+    setupRegisterButton(id);
+  } catch (err) {
+    console.error(err);
+    document.getElementById("registrations").textContent = "Error loading registrations.";
   }
 });
