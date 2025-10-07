@@ -362,136 +362,14 @@ app.delete('/api/events/:id', async (req, res) => {
   }
 });
 
-// // ==================== OTHER ====================
-
-// // Categories list
-// // app.get('/api/categories', async (req, res) => {
-// //   try {
-// //     const [rows] = await pool.query('SELECT id, name FROM categories ORDER BY name');
-// //     res.json({ success: true, data: rows });
-// //   } catch (err) {
-// //     console.error('GET /api/categories error', err);
-// //     res.status(500).json({ success: false, message:'Server error' });
-// //   }
-// // });
-
-// // Event search
-// // app.get('/api/events/search', async (req, res) => {
-// //   try {
-// //     const { date, location, category } = req.query;
-// //     const whereClauses = ['e.is_suspended = 0'];
-// //     const params = [];
-
-// //     if (date) {
-// //       whereClauses.push('DATE(e.event_datetime) = ?');
-// //       params.push(date);
-// //     }
-// //     if (location) {
-// //       whereClauses.push('e.location LIKE ?');
-// //       params.push(`%${location}%`);
-// //     }
-// //     if (category) {
-// //       if (/^\d+$/.test(category)) {
-// //         whereClauses.push('e.category_id = ?');
-// //         params.push(Number(category));
-// //       } else {
-// //         whereClauses.push('c.name LIKE ?');
-// //         params.push(`%${category}%`);
-// //       }
-// //     }
-// //     whereClauses.push('e.event_datetime >= NOW()');
-
-// //     const sql = `
-// //       SELECT e.*, c.name as category_name, ch.name as charity_name
-// //       FROM events e
-// //       LEFT JOIN categories c ON e.category_id = c.id
-// //       LEFT JOIN charities ch ON e.charity_id = ch.id
-// //       WHERE ${whereClauses.join(' AND ')}
-// //       ORDER BY e.event_datetime ASC
-// //     `;
-
-// //     const [rows] = await pool.query(sql, params);
-// //     res.json({ success: true, data: rows.map(mapEventRow) });
-// //   } catch (err) {
-// //     console.error('GET /api/events/search error', err);
-// //     res.status(500).json({ success: false, message: 'Server error' });
-// //   }
-// // });
-
-// app.get('/api/categories', async (req, res) => {
-//   try {
-//     const [rows] = await pool.query('SELECT id, name FROM categories ORDER BY name');
-//     res.json({ success: true, data:rows });
-//   } catch (err) {
-//     console.error('GET /api/categories error', err);
-//     res.status(500).json({ success: false, message:'server error' });
-//   }
-// });
-
-// app.get('/api/events/search', async (req, res) => {
-//   try {
-//     const { date, location, category } =req.query;
-//     const whereClauses=['e.is_suspended = 0'];
-//     const params=[];
-
-//     if (date) {
-//       whereClauses.push('DATE(e.event_datetime) = ?');
-//       params.push(date);
-//     }
-
-//     if (location) {
-//       whereClauses.push('e.location LIKE ?');
-//       params.push(`%${location}%`);
-//     }
-
-//     if (category) {
-//       if (/^\d+$/.test(category)) {
-//         whereClauses.push('e.category_id = ?');
-//         params.push(Number(category));
-//       } else {
-//         whereClauses.push('c.name LIKE ?');
-//         params.push(`%${category}%`);
-//       }
-//     }
-
-//     whereClauses.push('e.event_datetime >= NOW()');
-
-//     const sql = `
-//       SELECT e.*, c.name as category_name, ch.name as charity_name
-//       FROM events e
-//       LEFT JOIN categories c ON e.category_id = c.id
-//       LEFT JOIN charities ch ON e.charity_id = ch.id
-//       WHERE ${whereClauses.join(' AND ')}
-//       ORDER BY e.event_datetime ASC
-//     `;
-
-//     const [rows]=await pool.query(sql, params);
-//     res.json({ success: true, data: rows.map(mapEventRow) });
-//   } catch (err) {
-//     console.error('GET /api/events/search error', err);
-//     res.status(500).json({ success: false, message: 'Server error' });
-//   }
-// });
-
-// app.get('/', (req, res) => res.send('Charity Events API is running.'));
-
-// const port = process.env.PORT || 3000;
-// app.listen(port, () => {
-//   console.log(`API server is running on port ${port}`);
-// });
-
-
-// ----------------- Registration creation endpoint (client uses this) -----------------
 app.post('/api/registrations', async (req, res) => {
   try {
     const { event_id, full_name, email, phone, tickets, contact_details } = req.body;
 
-    // ✅ Basic validation
     if (!event_id || !full_name || !email || !tickets) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
 
-    // ✅ Check if event exists and is not suspended
     const [ev] = await pool.query(
       'SELECT id FROM events WHERE id = ? AND is_suspended = 0',
       [event_id]
