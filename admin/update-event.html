@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Event</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Update Event</h1>
+    <nav>
+      <a href="index.html">All Events</a>
+      <a href="new-event.html">Add Event</a>
+      <a href="update-event.html">Update Event</a>
+    </nav>
+  </header>
+
+  <main>
+    <label>Enter Event ID: <input type="number" id="eventIdInput"></label>
+    <button id="fetchEventBtn">Fetch Event</button>
+
+    <form id="updateEventForm" style="display:none;">
+        <label>Title: <input type="text" name="name" required></label>
+        <label>Short Description: <input type="text" name="short_description" required></label>
+        <label>Full Description: <textarea name="full_description" required></textarea></label>
+        <label>Date & Time: <input type="datetime-local" name="event_datetime" required></label>
+        <label>Location: <input type="text" name="location" required></label>
+        <label>Ticket Price: <input type="number" step="0.01" name="ticket_price" required></label>
+        <label>Goal Amount: <input type="number" step="0.01" name="goal_amount" required></label>
+        <label>Raised Amount: <input type="number" step="0.01" name="progress_amount" required></label>
+        <label>Image URL: <input type="text" name="image_url" required></label>
+        <label>Charity ID: <input type="number" name="charity_id" required></label>
+        <label>Category ID: <input type="number" name="category_id" required></label>
+        <label>Status:
+        <select name="is_suspended" required>
+            <option value="0">Active</option>
+            <option value="1">Suspended</option>
+        </select>
+        </label>
+
+      <button type="submit">Save Changes</button>
+    </form>
+
+    <section id="registrationsSection" style="display:none;">
+      <h2>Registrations for this Event</h2>
+      <table id="registrationsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Tickets</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <p id="updateEventMsg"></p>
+  </main>
+</body>
+</html>
