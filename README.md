@@ -9,14 +9,14 @@ Built with **Node.js (Express)**, **MySQL**, and **Vanilla JS** frontend.
 
 ### Frontend
 
-#### client side 
+#### Client side 
 -  **Home Page**: Shows upcoming and past charity events with badges.
 -  **Search Page**: Search events by date, location, or category with filters.
 -  **Event Details Page**: View event info, ticket pricing, progress bar for donations, and and registrations for that event .
 -  **Registration Page**:For registration for any event
 -  **Responsive UI** with clean design.
 
-#### client side
+#### Admin side
 
 - **Event Page**: Show all events to admin 
 - **Add Event Page**: To add new event 
@@ -27,10 +27,10 @@ Built with **Node.js (Express)**, **MySQL**, and **Vanilla JS** frontend.
 - **GET `/api/events/:id`** → Fetch details of a specific event.
 - **GET `/api/events/search`** → Search events by date, location, and category.
 - **GET `/api/categories`** → Fetch all categories.
-- **GET '/api/admin/events'** → List all  events for admin 
-- **POST '/api/registrations'** → Add registration data in database 
-- **Delete'/api/events/:id'** → Delete event
-- **Put'/api/events/:id'** → Update event
+- **GET `/api/admin/events`** → List all  events for admin 
+- **POST `/api/registrations`** → Add registration data in database 
+- **Delete`/api/events`/:id** → Delete event
+- **Put`/api/events/`:id** → Update event
 
 ---
 
