@@ -39,7 +39,6 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* Main Area */
 main {
   flex: 1;
   padding: 20px;
@@ -49,14 +48,12 @@ main {
   border-radius: 5px;
 }
 
-/* Headings */
 h2 {
   margin-bottom: 15px;
   color: #333;
   font-size: 1.2rem;
 }
 
-/* Table */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -81,7 +78,6 @@ table tbody tr:hover {
   background: #f9f9f9;
 }
 
-/* Buttons */
 button, .btn {
   background: #333;
   color: #fff;
@@ -96,7 +92,6 @@ button:hover, .btn:hover {
   background: #555;
 }
 
-/* Forms */
 form {
   background: #fafafa;
   padding: 20px;
@@ -137,7 +132,6 @@ textarea {
   min-height: 80px;
 }
 
-/* Messages */
 #newEventMsg,
 #updateEventMsg {
   margin-top: 10px;
