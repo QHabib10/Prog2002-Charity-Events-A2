@@ -170,6 +170,7 @@ app.post('/api/events', async (req, res) => {
     console.error('POST /api/events error', err);
     res.status(500).json({ success: false, message: 'Server error' });
   }
+  
 });
 
 app.put('/api/events/:id', async (req, res) => {
