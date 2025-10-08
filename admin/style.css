@@ -1,0 +1,165 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f2f2;
+  color: #333;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #333;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.3rem;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 12px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main Area */
+main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/* Headings */
+h2 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: #fafafa;
+  border: 1px solid #ccc;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+table th {
+  background: #eee;
+}
+
+table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+/* Buttons */
+button, .btn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+button:hover, .btn:hover {
+  background: #555;
+}
+
+/* Forms */
+form {
+  background: #fafafa;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;        
+  max-width: 800px;  
+  margin-bottom: 20px;
+}
+
+form label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: block;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  margin-bottom: 15px;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #333;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Messages */
+#newEventMsg,
+#updateEventMsg {
+  margin-top: 10px;
+  padding: 8px;
+  font-size: 0.9rem;
+  border-radius: 3px;
+}
+
+#newEventMsg.success, 
+#updateEventMsg.success {
+  background: #e6f7e6;
+  color: #2d7a2d;
+}
+
+#newEventMsg.error, 
+#updateEventMsg.error {
+  background: #fbeaea;
+  color: #b33a3a;
+}
+
+/* Sections */
+section {
+  margin-top: 20px;
+}
+
