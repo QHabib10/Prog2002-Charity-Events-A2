@@ -31,7 +31,7 @@ async function loadEvents() {
           alert(data.message|| "Deleted successfully");
           loadEvents();
         } else {
-        alert(data.message || " Unknown error");
+        alert(data.message || "Unknown error");
         }
       }
     });
