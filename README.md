@@ -69,3 +69,15 @@ Built with **Node.js (Express)**, **MySQL**, and **Vanilla JS** frontend.
 
 Visit: http://localhost:3000
 
+
+## GenAI Use Declaration
+- I acknowledge that I have used GenAI tool to complete this assessment.  
+- I used ChatGPT for debugging, checking syntax, exploring examples, and to better understand the assignment requirements, within the parameters outlined in the Assessment Brief and by the Unit Assessor.  
+
+## Academic Integrity Declaration 
+By submitting this assessment, I declare that: 
+I have read and understood SCU's Academic Integrity policies and referencing guidelines. I am aware 
+of the consequences of academic misconduct and confirm that this submission is my own original 
+work, referenced appropriately, and has not been previously submitted. I authorise its reproduction 
+for authentication purposes and understand the implications of a false declaration. I have adhered 
+to guidelines regarding Generative AI.
