@@ -20,7 +20,6 @@ async function loadEvents() {
     tbody.appendChild(tr);
   });
 
-//   delete 
   document.querySelectorAll(".deleteBtn").forEach(btn => {
     btn.addEventListener("click", async e => {
       const id = e.target.dataset.id;
@@ -84,31 +83,24 @@ if (fetchEventBtn && eventIdInput) {
 
     try {
       const res = await fetch(`${API_BASE}/events/${id}`);
-      if (!res.ok) return alert("❌ Event not found");
+      if (!res.ok) return alert("Event not found");
 
       const data = await res.json();
         if (!data.success) return alert(" Event not found");
       const event = data.data; // ✅ backend sends event in data
         const regs = event.registrations || [];
    
-
-      // show form
       updateEventForm.style.display = "block";
       updateEventForm.dataset.id = id;
-
-  
-
-   
 
     updateEventForm.querySelector('[name="name"]').value = event.name || "";
     updateEventForm.querySelector('[name="short_description"]').value = event.shortDescription || "";
     updateEventForm.querySelector('[name="full_description"]').value = event.fullDescription || "";
 
-    // ✅ Fix datetime-local format
     if (event.eventDateTime) {
     const dt = new Date(event.eventDateTime);
     updateEventForm.querySelector('[name="event_datetime"]').value =
-        dt.toISOString().slice(0, 16); // "YYYY-MM-DDTHH:MM"
+        dt.toISOString().slice(0, 16); 
     } else {
     updateEventForm.querySelector('[name="event_datetime"]').value = "";
     }
@@ -117,7 +109,6 @@ if (fetchEventBtn && eventIdInput) {
     updateEventForm.querySelector('[name="ticket_price"]').value = event.ticketPrice || "";
     updateEventForm.querySelector('[name="goal_amount"]').value = event.goalAmount || "";
 
-    // ✅ Fix raised amount (progressAmount vs progress_amount)
     updateEventForm.querySelector('[name="progress_amount"]').value =
     event.progressAmount ?? event.progress_amount ?? "";
 
