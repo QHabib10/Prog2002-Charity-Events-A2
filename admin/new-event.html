@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create New Event</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Create New Event</h1>
+    <nav>
+      <a href="index.html">All Events</a>
+      <a href="new-event.html">Add Event</a>
+      <a href="update-event.html">Update Event</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="newEventForm">
+      <label>Title: <input type="text" name="name" required></label>
+      <label>Short Description: <input type="text" name="shortDescription" required></label>
+      <label>Full Description: <textarea name="fullDescription" required></textarea></label>
+      <label>Date & Time: <input type="datetime-local" name="eventDateTime" required></label>
+      <label>Location: <input type="text" name="location" required></label>
+      <label>Ticket Price: <input type="number" step="0.01" name="ticketPrice" required></label>
+      <label>Goal Amount: <input type="number" step="0.01" name="goalAmount" required></label>
+      <label>Raised Amount: <input type="number" step="0.01" name="raisedAmount" required></label>
+      <label>Image URL: <input type="text" name="imageUrl" required></label>
+      <label>Charity ID: <input type="number" name="charityId" required></label>
+      <label>Category ID: <input type="number" name="categoryId" required></label>
+
+      <button type="submit">Save Event</button>
+    </form>
+    <p id="newEventMsg"></p>
+  </main>
+</body>
+</html>
+
