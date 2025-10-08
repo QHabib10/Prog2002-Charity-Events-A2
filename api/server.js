@@ -104,99 +104,10 @@ app.get('/api/events/search', async (req, res) => {
   }
 });
 
-// app.get('/api/events/:id', async (req, res) => {
-//   try {
-//     const id=Number(req.params.id);
-//     if (!id) return res.status(400).json({ success: false, message: 'Invalid id' });
-
-//     const [rows]=await pool.query(
-//       `SELECT e.*, c.name AS category_name, ch.name AS charity_name, 
-//               ch.contact_email AS charity_email, ch.website AS charity_website
-//        FROM events e
-//        LEFT JOIN categories c ON e.category_id = c.id
-//        LEFT JOIN charities ch ON e.charity_id = ch.id
-//        WHERE e.id = ? AND e.is_suspended = 0
-//        LIMIT 1`, [id]
-//     );
-
-//     if (rows.length ===0) {
-//       return res.status(404).json({ success: false, message: 'Event not found or suspended' });
-//     }
-
-//     res.json({ success: true, data:mapEventRow(rows[0]) });
-//   } catch (err) {
-//     console.error('GET /api/events/:id error', err);
-//     res.status(500).json({ success: false, message: 'server error' });
-//   }
-// });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// const port = process.env.PORT || 3000;
-// app.listen(port, () => {
-//   console.log(`API server is running on port ${port}`);
-// });
-
-
-// import express from 'express';
-// import cors from 'cors';
-// import dotenv from 'dotenv';
-// dotenv.config();
-// import { pool } from './event_db.js';
-
-// const app = express();
-// app.use(cors());
-// app.use(express.json());
-
-// // Map event row to JS object
-// // function mapEventRow(row) {
-// //   return {
-// //     id: row.id,
-// //     name: row.name,
-// //     shortDescription: row.short_description,
-// //     fullDescription: row.full_description,
-// //     eventDateTime: row.event_datetime,
-// //     location: row.location,
-// //     category: row.category_name,
-// //     categoryId: row.category_id,
-// //     charity: row.charity_name,
-// //     charityId: row.charity_id,
-// //     ticketPrice: Number(row.ticket_price),
-// //     goalAmount: Number(row.goal_amount),
-// //     progressAmount: Number(row.progress_amount),
-// //     imageUrl: row.image_url,
-// //     isSuspended: Boolean(row.is_suspended)
-// //   };
-// // }
-
-
-// // Map registration row
 function mapRegistrationRow(row) {
   return {
-    id: row.registration_id,      // Correct column
-    fullName: row.full_name,      // consistent naming
+    id: row.registration_id,      
+    fullName: row.full_name,      
     email: row.email,
     phone: row.phone,
     tickets: row.tickets,
@@ -205,27 +116,6 @@ function mapRegistrationRow(row) {
   };
 }
 
-// // ==================== READ ====================
-
-// // Get all events
-// app.get('/api/events', async (req, res) => {
-//   try {
-//     const [rows] = await pool.query(
-//       `SELECT e.*, c.name AS category_name, ch.name AS charity_name
-//        FROM events e
-//        LEFT JOIN categories c ON e.category_id = c.id
-//        LEFT JOIN charities ch ON e.charity_id = ch.id
-//        WHERE e.is_suspended = 0
-//        ORDER BY e.event_datetime ASC`
-//     );
-//     res.json({ success: true, data: rows.map(mapEventRow) });
-//   } catch (err) {
-//     console.error('GET /api/events error', err);
-//     res.status(500).json({ success: false, message: 'Server error' });
-//   }
-// });
-
-// // Get event by ID including registrations
 app.get('/api/events/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -241,13 +131,10 @@ app.get('/api/events/:id', async (req, res) => {
        LIMIT 1`, [id]
     );
 
-    //  WHERE e.id = ? AND e.is_suspended = 0
-
     if (eventRows.length === 0) {
       return res.status(404).json({ success: false, message: 'Event not found or suspended' });
     }
 
-    // Fetch registrations for this event
     const [regRows] = await pool.query(
       `SELECT * FROM registrations WHERE event_id = ? ORDER BY registration_date ASC`, [id]
     );
@@ -262,9 +149,6 @@ app.get('/api/events/:id', async (req, res) => {
   }
 });
 
-// // ==================== CREATE ====================
-
-// Add a new charity event
 app.post('/api/events', async (req, res) => {
   try {
     const {
@@ -288,23 +172,11 @@ app.post('/api/events', async (req, res) => {
   }
 });
 
-// // ==================== UPDATE ====================
-
-// Update an existing event by ID
 app.put('/api/events/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!id) return res.status(400).json({ success: false, message: 'Invalid id' });
-
-    // const {
-    //   name, shortDescription, fullDescription,
-    //   eventDateTime, location, categoryId,
-    //   charityId, ticketPrice, goalAmount,
-    //   raisedAmount ,imageUrl, isSuspended
-    // } = req.body;
-
-
-    const {
+   const {
       name, short_description, full_description,
       event_datetime, location, category_id,
       charity_id, ticket_price, goal_amount,
@@ -318,7 +190,7 @@ app.put('/api/events/:id', async (req, res) => {
         location = ?, category_id = ?, charity_id = ?, ticket_price = ?, 
         goal_amount = ?,progress_amount = ?, image_url = ?, is_suspended = ?
        WHERE id = ?`,
-      [name, short_description, full_description, event_datetime, location, category_id, charity_id, ticket_price, goal_amount,progress_amount, image_url, is_suspended ? 1 : 0, id]
+      [name, short_description, full_description, event_datetime, location, category_id, charity_id, ticket_price, goal_amount,progress_amount, image_url,  Number(is_suspended)=== 1 ? 1 : 0, id]
     );
 
     if (result.affectedRows === 0) {
@@ -332,9 +204,6 @@ app.put('/api/events/:id', async (req, res) => {
   }
 });
 
-// // ==================== DELETE ====================
-
-// // Delete an event if it has no registrations
 app.delete('/api/events/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -364,7 +233,7 @@ app.delete('/api/events/:id', async (req, res) => {
 
 app.post('/api/registrations', async (req, res) => {
   try {
-    const { event_id, full_name, email, phone, tickets, contact_details } = req.body;
+    const { event_id, full_name, email, phone, tickets } = req.body;
 
     if (!event_id || !full_name || !email || !tickets) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
@@ -380,8 +249,8 @@ app.post('/api/registrations', async (req, res) => {
 
     try {
       const sql = `
-        INSERT INTO registrations (event_id, full_name, email, phone, tickets, contact_details)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO registrations (event_id, full_name, email, phone, tickets)
+        VALUES (?, ?, ?, ?, ?)
       `;
       await pool.query(sql, [
         event_id,
@@ -389,7 +258,7 @@ app.post('/api/registrations', async (req, res) => {
         email,
         phone || null,
         tickets,
-        contact_details || null
+        
       ]);
 
       return res.status(201).json({ success: true, message: 'Registration successful' });
@@ -436,8 +305,6 @@ app.get('/api/admin/events', async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
-
-
 
 app.get('/', (req, res) => res.send('Charity Events API is running.'));
 const port = process.env.PORT || 3000;
