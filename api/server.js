@@ -170,7 +170,7 @@ app.post('/api/events', async (req, res) => {
     console.error('POST /api/events error', err);
     res.status(500).json({ success: false, message: 'Server error' });
   }
-  
+
 });
 
 app.put('/api/events/:id', async (req, res) => {
@@ -210,7 +210,6 @@ app.delete('/api/events/:id', async (req, res) => {
     const id = Number(req.params.id);
     if (!id) return res.status(400).json({ success: false, message: 'Invalid id' });
 
-    // Check registrations
     const [regRows] = await pool.query(
       `SELECT COUNT(*) AS regCount FROM registrations WHERE event_id = ?`, [id]
     );
