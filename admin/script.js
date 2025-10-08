@@ -87,7 +87,7 @@ if (fetchEventBtn && eventIdInput) {
 
       const data = await res.json();
         if (!data.success) return alert(" Event not found");
-      const event = data.data; // ✅ backend sends event in data
+      const event = data.data; 
         const regs = event.registrations || [];
    
       updateEventForm.style.display = "block";
@@ -108,60 +108,51 @@ if (fetchEventBtn && eventIdInput) {
     updateEventForm.querySelector('[name="location"]').value = event.location || "";
     updateEventForm.querySelector('[name="ticket_price"]').value = event.ticketPrice || "";
     updateEventForm.querySelector('[name="goal_amount"]').value = event.goalAmount || "";
-
     updateEventForm.querySelector('[name="progress_amount"]').value =
     event.progressAmount ?? event.progress_amount ?? "";
-
     updateEventForm.querySelector('[name="image_url"]').value = event.imageUrl || "";
     updateEventForm.querySelector('[name="is_suspended"]').value = event.isSuspended ? "1" : "0";
 
     updateEventForm.querySelector('[name="charity_id"]').value = event.charityId || "";
     updateEventForm.querySelector('[name="category_id"]').value = event.categoryId || "";
 
+    const regSection = document.getElementById("registrationsSection");
+    regSection.style.display = "block";
+    const tbody = document.querySelector("#registrationsTable tbody");
+    tbody.innerHTML = "";
 
-      // show registrations
-      const regSection = document.getElementById("registrationsSection");
-      regSection.style.display = "block";
-      const tbody = document.querySelector("#registrationsTable tbody");
-      tbody.innerHTML = "";
+    if (regs.length === 0) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="5" style="text-align:center;">No registrations for this event</td>`;
+    tbody.appendChild(tr);
+    } 
+    else {
 
-      if (regs.length === 0) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td colspan="5" style="text-align:center;">No registrations for this event</td>`;
-        tbody.appendChild(tr);
-        } 
-        else {
-
-            regs.forEach(r => {
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                <td>${r.id}</td>
-                <td>${r.fullName}</td>
-                <td>${r.email}</td>
-                <td>${r.tickets}</td>
-                <td>${new Date(r.registrationDate).toLocaleString()}</td>
-                `;
-                tbody.appendChild(tr);
-            
-       
-            });
-
-        }
-
-      fetchEventBtn.disabled = true; // prevent refetch spam
+        regs.forEach(r => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+            <td>${r.id}</td>
+            <td>${r.fullName}</td>
+            <td>${r.email}</td>
+            <td>${r.tickets}</td>
+            <td>${new Date(r.registrationDate).toLocaleString()}</td>
+            `;
+            tbody.appendChild(tr);
+    
+        });   
+    }
+      fetchEventBtn.disabled = true; 
     } catch (err) {
       console.error(err);
-      alert("⚠️ Error fetching event");
+      alert(" Error fetching event");
     }
   });
 
-  // re-enable button when user types a new ID
   eventIdInput.addEventListener("input", () => {
     fetchEventBtn.disabled = false;
   });
 }
 
-// 🔹 Handle UPDATE form submit
 if (updateEventForm) {
   updateEventForm.addEventListener("submit", async e => {
     e.preventDefault();
@@ -177,20 +168,19 @@ if (updateEventForm) {
       });
 
       if (res.ok) {
-        alert("✅ Event updated successfully");
+        alert(" Event updated successfully");
         updateEventForm.reset();
       } else {
         const err = await res.json();
-        alert("❌ Error: " + (err.error || "Update failed"));
+        alert("Error: " + (err.error || "Update failed"));
       }
     } catch (err) {
       console.error(err);
-      alert("⚠️ Network error");
+      alert(" Network error");
     }
   });
 }
 
-// ---------------- Auto-load list ----------------
 if (document.querySelector("#eventsTable")) {
   loadEvents();
 }
